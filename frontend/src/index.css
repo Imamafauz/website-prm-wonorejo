@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #141e19;
+  background: #f8faf9;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid rgba(201, 168, 106, .75);
+  outline-offset: 2px;
+}
+img { max-width: 100%; }
+
+@layer components {
+  .page-wrap { @apply mx-auto w-full max-w-page px-5 sm:px-8 lg:px-10; }
+  .section-space { @apply py-14 sm:py-16 lg:py-20; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.14em] text-light-primary; }
+  .section-title { @apply mt-2 text-2xl font-bold leading-tight tracking-[-.03em] text-light-on-surface sm:text-3xl; }
+  .body-copy { @apply leading-7 text-light-on-surface-variant; }
+  .surface-card { @apply rounded-lg border border-light-outline-variant bg-light-surface-container; }
+  .btn-primary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded px-5 py-3 text-sm font-bold text-white transition hover:bg-light-primary-dark disabled:cursor-not-allowed disabled:opacity-60; background-color: #065F46; }
+  .btn-secondary { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded border border-light-outline-variant bg-white px-5 py-3 text-sm font-bold text-light-on-surface transition hover:border-light-primary hover:text-light-primary disabled:opacity-60; }
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-light-on-surface; }
+  .field-control { @apply w-full rounded border border-light-outline-variant bg-white px-3.5 py-3 text-sm text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:outline-none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
