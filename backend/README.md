@@ -14,6 +14,8 @@ uv run python manage.py runserver
 
 Swagger: `http://127.0.0.1:8000/api/docs/`. Admin: `http://127.0.0.1:8000/admin/`.
 
+Pada Docker Compose, API memakai PostgreSQL, berjalan dengan `DEBUG=False`, menyajikan static admin lewat WhiteNoise, dan menjalankan migrasi otomatis sebelum Gunicorn. MEDIA file lokal disajikan untuk kebutuhan Compose dan disimpan pada volume `uploaded_media`; deployment sebaiknya mengonfigurasi object storage.
+
 ## API yang disediakan
 
 - Publik: `/api/profil/`, `/api/pengurus/`, `/api/layanan/`, `/api/berita/`, `/api/agenda/`, `/api/tautan/`, dan `POST /api/pesan/`.

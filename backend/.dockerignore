@@ -1,0 +1,16 @@
+.venv/
+venv/
+node_modules/
+.next/
+dist/
+.git/
+.env
+.env.*
+!.env.example
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+__pycache__/
+*.py[cod]
+.pytest_cache/

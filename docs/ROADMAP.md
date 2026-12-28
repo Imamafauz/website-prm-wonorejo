@@ -28,10 +28,12 @@ Dokumen ini memetakan pekerjaan terhadap `docs/TUGAS.md`. Checklist diperbarui s
 
 ### C. Docker — 10 poin
 
-- [ ] Dockerfile backend memakai uv lockfile, Gunicorn, WhiteNoise, user non-root, dan collectstatic.
-- [ ] Dockerfile frontend multi-stage; `.dockerignore` pada kedua bagian.
-- [ ] `compose.yaml`: PostgreSQL 17 dengan volume/healthcheck, API migrasi sebelum serve, media persisten, frontend di port 3000.
-- [ ] Verifikasi clean clone, seed/superuser, login/unggah, admin pada DEBUG=False, serta persistensi DB/media.
+- [x] Dockerfile backend Python slim mengunci dependensi dari `uv.lock`, memasang Gunicorn, mengumpulkan static, dan menjalankan API sebagai user non-root; WhiteNoise menyajikan static admin.
+- [x] Dockerfile frontend multi-stage menjalankan `npm ci` dan Vite build lalu menyajikan asset melalui Nginx; fallback route SPA diuji. `.dockerignore` ada di backend dan frontend.
+- [x] `compose.yaml` menyediakan tiga service: PostgreSQL 17 dengan named volume dan `pg_isready`, API yang menunggu DB sehat dan menjalankan migrasi sebelum Gunicorn, media pada named volume, dan web di port 3000 setelah API sehat. `backend/.env` opsional agar clone bersih dapat langsung start.
+- [x] Build/start Compose berhasil; API/Swagger, static admin ketika `DEBUG=False`, SPA fallback, login staf, upload/edit/hapus berita, pengelolaan pesan, serta `createsuperuser` terverifikasi. Backend berjalan non-root dan 16 API test lulus di PostgreSQL.
+- [x] Simulasi `docker compose down` lalu `docker compose up --build -d` mempertahankan catatan uji database dan file media pada kedua named volume.
+- [ ] Impor data dengan `seed_data` dan menampilkan isi organisasi menunggu fixture resmi bersumber dan berizin. Perintah menolak lanjut jika fixture tidak ada; tidak ada data organisasi rekaan yang dimasukkan.
 
 ### D. Deployment dan domain — 20 poin
 
@@ -59,7 +61,7 @@ Dokumen ini memetakan pekerjaan terhadap `docs/TUGAS.md`. Checklist diperbarui s
 1. **Backend lokal (selesai):** uv, Django 6.x, DRF 3.17+, SQLite/env, CORS, JWT, Swagger, migrasi dan system check. API dan admin sudah merespons lokal.
 2. **Backend fitur (kode selesai, data organisasi tertunda):** tujuh model, admin, serializer, permission, endpoint publik/kelola, importer `seed_data`, serta 16 API test selesai dan lulus. Belum ada fixture organisasi riil karena sumber dan izin belum diberikan/diverifikasi.
 3. **Frontend (implementasi dan pengujian lokal selesai):** Vite + React mengikuti design system Stitch; API dan dashboard terintegrasi; lint/build bersih; 22 E2E lulus. Menunggu fixture resmi agar konten nyata tampil.
-4. **Docker:** backend/frontend image dan Compose tiga service, lalu uji persistensi dan alur dashboard.
+4. **Docker (implementasi dan verifikasi lokal selesai):** image backend/frontend dan Compose tiga service; API test di PostgreSQL, alur dashboard, admin static, SPA fallback, serta persistensi DB/media lulus. Fixture organisasi untuk demo seed masih menunggu sumber/izin.
 5. **Deployment:** tentukan domain/platform tanpa pembelian layanan tanpa persetujuan; siapkan PostgreSQL, storage, env, HTTPS, DNS, dan verifikasi produksi.
 6. **Penyerahan:** README, bukti sumber/izin, video demo, riwayat commit kontribusi, dan persiapan presentasi.
 
@@ -74,3 +76,4 @@ Dokumen ini memetakan pekerjaan terhadap `docs/TUGAS.md`. Checklist diperbarui s
 
 - 2026-12-28: fondasi backend dan endpoint Bagian A dibuat; migration/check lulus; 16 APITestCase lulus; schema OpenAPI valid. Seed organisasi menunggu data bersumber/izin.
 - 2026-12-29: frontend publik dan dashboard selesai; npm install, lint, build berhasil; 22 Playwright E2E desktop/mobile lulus termasuk alur staf aktual dengan akun sementara yang dihapus setelah test. Data organisasi tetap menunggu sumber/izin.
+- 2026-12-29: Dockerfile backend/frontend, Nginx SPA fallback, `.dockerignore`, dan Compose PostgreSQL 17 selesai. Build dan tiga service sehat; 16 API test lulus di PostgreSQL; 22 E2E Docker lulus; migration startup, `DEBUG=False`, non-root, admin static, upload media, createsuperuser, dan persistensi volume diverifikasi. Konten seed tetap tertunda karena fixture bersumber belum tersedia.

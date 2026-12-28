@@ -1,0 +1,16 @@
+.venv/
+venv/
+node_modules/
+.next/
+dist/
+.git/
+.env
+.env.*
+!.env.example
+db.sqlite3
+media/
+staticfiles/
+__pycache__/
+coverage/
+playwright-report/
+test-results/

@@ -2,7 +2,25 @@
 
 Proyek Tugas 2 Pemrograman Web berbasis Framework. Aplikasi memakai backend Django REST Framework dan frontend Vite + React.
 
-## Menjalankan lokal
+## Menjalankan dengan Docker Compose
+
+Dengan Docker Desktop aktif, dari root repo:
+
+```powershell
+docker compose up --build
+```
+
+Frontend tersedia di `http://localhost:3000`, API di `http://localhost:8000/api/`, dan Swagger di `http://localhost:8000/api/docs/`. Compose memakai PostgreSQL 17, menjalankan migrasi sebelum Gunicorn, dan menyimpan database serta upload pada named volume. `backend/.env` bersifat opsional untuk Compose lokal. API membuat `SECRET_KEY` acak saat startup jika tidak disetel; isi dari environment yang tidak di-commit jika sesi perlu bertahan setelah restart. Password database fallback hanya untuk pengembangan lokal.
+
+Untuk menambah akun staf pertama:
+
+```powershell
+docker compose exec api uv run python manage.py createsuperuser
+```
+
+Setelah fixture organisasi dengan sumber/izin tersedia, letakkan pada backend dan jalankan `docker compose exec api uv run python manage.py seed_data --file data/seed_data.json`. Tanpa fixture tersebut command sengaja tidak mengisi konten rekaan. Matikan stack dengan `docker compose down`; volume database dan media tetap bertahan. `docker compose down -v` menghapus data persisten.
+
+## Menjalankan lokal tanpa Docker
 
 Backend (terminal pertama):
 
@@ -40,4 +58,4 @@ Penjelasan penyimpanan token, risiko XSS, refresh, dan kedaluwarsa ada di [front
 
 ## Lingkup saat ini
 
-Frontend publik dan dashboard terhubung ke endpoint backend. Pengujian lokal serta status yang belum diverifikasi dicatat di [docs/ROADMAP.md](docs/ROADMAP.md). Docker dan deployment belum disiapkan.
+Frontend publik dan dashboard terhubung ke endpoint backend. Pengujian lokal serta status yang belum diverifikasi dicatat di [docs/ROADMAP.md](docs/ROADMAP.md).

@@ -124,12 +124,10 @@ test('staf dapat login, membuat berita bergambar, mengubah, menghapus, mengelola
   await page.getByRole('button', { name: 'Simpan perubahan' }).click();
   const updatedRow = page.locator('article').filter({ hasText: `${title} diperbarui` });
   await expect(updatedRow).toContainText('Terbit');
-  const accessToken = await page.evaluate(() => sessionStorage.getItem('prm_wonorejo_access'));
-  const staffNews = await page.request.get('http://127.0.0.1:8000/api/kelola/berita/', { headers: { Authorization: `Bearer ${accessToken}` } });
-  const staffNewsList = await staffNews.json();
-  const publishedArticle = staffNewsList.find((item) => item.judul === `${title} diperbarui`);
-  expect(publishedArticle?.slug).toBeTruthy();
-  await page.goto(`/berita/${publishedArticle.slug}`);
+  const editHref = await updatedRow.getByRole('link', { name: 'Ubah' }).getAttribute('href');
+  const slug = editHref?.match(/^\/kelola\/berita\/([^/]+)\/edit$/)?.[1];
+  expect(slug).toBeTruthy();
+  await page.goto(`/berita/${slug}`);
   await expect(page.getByRole('heading', { name: `${title} diperbarui` })).toBeVisible();
   await page.goto('/kelola/berita');
   const articleRowAgain = page.locator('article').filter({ hasText: `${title} diperbarui` });

@@ -107,5 +107,10 @@ SPECTACULAR_SETTINGS = {
 }
 
 # Cookie admin lintas domain dapat dikonfigurasi saat deployment.
-SESSION_COOKIE_SECURE = not DEBUG
-CSRF_COOKIE_SECURE = not DEBUG
+def bool_env(name: str, default: bool) -> bool:
+    return os.getenv(name, str(default)).lower() in {"1", "true", "yes", "on"}
+
+
+SESSION_COOKIE_SECURE = bool_env("SESSION_COOKIE_SECURE", not DEBUG)
+CSRF_COOKIE_SECURE = bool_env("CSRF_COOKIE_SECURE", not DEBUG)
+MEDIA_SERVE = bool_env("MEDIA_SERVE", DEBUG)

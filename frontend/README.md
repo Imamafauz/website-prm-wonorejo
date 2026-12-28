@@ -31,6 +31,8 @@ npm run test:e2e
 
 Suite E2E memeriksa halaman publik, 404, route dashboard tanpa sesi, form kontak, dan overflow seluler. Pengujian alur staf penuh (login, refresh JWT, CRUD berita/upload, dan pengelolaan pesan) memerlukan `PRMW_QA_USERNAME`, `PRMW_QA_PASSWORD`, serta `PRMW_QA_IMAGE` di environment lokal. Gunakan akun dan gambar sementara; test melewati alur ini jika variabel tidak tersedia.
 
+Untuk menjalankan suite terhadap stack Docker yang sudah hidup di port 3000, atur `PLAYWRIGHT_DOCKER=1` sebelum `npm run test:e2e`. Di PowerShell, gunakan `$env:PLAYWRIGHT_DOCKER = '1'`. Untuk alur staf penuh, set tiga variabel akun/gambar di atas juga.
+
 ## Login dan token
 
 JWT access token dan refresh token disimpan di `sessionStorage` dengan tab/browser session. Ini mempertahankan sesi saat halaman dimuat ulang, tetapi skrip berbahaya yang berjalan karena XSS dapat membaca token; karena itu teks API dirender sebagai teks dan konten berita tidak diproses sebagai HTML. Token juga dibersihkan saat logout.
