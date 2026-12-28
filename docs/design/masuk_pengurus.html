@@ -1,0 +1,570 @@
+<!-- Masuk Pengurus — Desktop -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Pengurus — PRM Wonorejo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#065F46',
+        'warm-white': '#F8FAF9',
+        'muted-gold': '#C9A86A',
+        'light-primary': '#065F46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-dark': '#003828',
+        'light-on-primary-dark': '#F8FAF9',
+        'light-primary-container': '#E9F3EC',
+        'light-on-primary-container': '#003828',
+        'light-secondary': '#C9A86A',
+        'light-on-secondary': '#261900',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-surface': '#F8FAF9',
+        'light-surface-container-low': '#EFF1F0',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E9F3EC',
+        'light-on-surface': '#141E19',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7973',
+        'light-outline-variant': '#DAE5DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'stat-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'stat-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col justify-between px-gutter-lg py-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Back Link -->
+    <div class="max-w-7xl w-full mx-auto flex items-center justify-between">
+      <a href="../beranda-desktop/BerandaDesktop.html" class="inline-flex items-center gap-gutter-sm font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+      </a>
+      <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Portal Internal Pengurus</span>
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="w-full max-w-md mx-auto my-gutter-xl">
+      <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <!-- Brand & Heading -->
+        <div class="flex flex-col gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-6 h-6 text-light-secondary" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+                <polygon points="16,2 20,12 30,16 20,20 16,30 12,20 2,16 12,12"></polygon>
+                <circle cx="16" cy="16" r="3.5"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">PRM Wonorejo</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pimpinan Ranting Muhammadiyah</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Masuk Pengurus</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Silakan masuk menggunakan akun pengurus untuk mengelola berita dan pesan masuk PRM Wonorejo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Invalid Credentials Error Alert (Hidden by default, shown on invalid submit) -->
+        <div id="login-error-alert" role="alert" hidden data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-start gap-gutter-md p-gutter-md rounded bg-light-surface-container border border-light-error text-light-error">
+          <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="login-error-text" class="font-body text-body-sm flex-1" data-design-text-token="body-sm">
+            Nama pengguna atau kata sandi tidak sesuai. Silakan periksa kembali kredensial Anda.
+          </span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Username -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nama Pengguna</span>
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-light-on-surface-variant absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input id="username-input" type="text" name="username" autocomplete="username" placeholder="Contoh: sekretariat.wonorejo" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <!-- Password with Show/Hide Toggle -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="password-input" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kata Sandi</label>
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-light-on-surface-variant absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input id="password-input" type="password" name="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full pl-10 pr-11 py-gutter-sm rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-2.5 p-1.5 rounded text-light-on-surface-variant hover:text-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                <svg id="eye-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eye-off-icon" hidden class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-dark transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" x2="3" y1="12" y2="12"></line>
+              </svg>
+              <span data-design-text-token="label-lg">Masuk ke Dasbor</span>
+            </button>
+
+            <button id="demo-error-btn" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Pratinjau Status Kredensial Salah</span>
+            </button>
+          </div>
+        </form>
+
+        <div class="pt-gutter-md border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Kendala akses? Hubungi sekretariat ranting.
+          </span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="max-w-7xl w-full mx-auto text-center">
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+        Portal Pengurus PRM Wonorejo — Simulasi proyek akademik tanpa data resmi organisasi.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var passwordInput = document.getElementById('password-input');
+      var toggleBtn = document.getElementById('toggle-password-btn');
+      var eyeIcon = document.getElementById('eye-icon');
+      var eyeOffIcon = document.getElementById('eye-off-icon');
+      var form = document.getElementById('login-form');
+      var usernameInput = document.getElementById('username-input');
+      var errorAlert = document.getElementById('login-error-alert');
+      var errorText = document.getElementById('login-error-text');
+      var demoErrorBtn = document.getElementById('demo-error-btn');
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', String(isPassword));
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+          eyeIcon.hidden = isPassword;
+          eyeOffIcon.hidden = !isPassword;
+        });
+      }
+
+      function showError(msg) {
+        errorText.textContent = msg;
+        errorAlert.hidden = false;
+        usernameInput.classList.remove('border-light-outline-variant');
+        usernameInput.classList.add('border-light-error');
+        passwordInput.classList.remove('border-light-outline-variant');
+        passwordInput.classList.add('border-light-error');
+      }
+
+      if (demoErrorBtn) {
+        demoErrorBtn.addEventListener('click', function () {
+          showError('Nama pengguna atau kata sandi tidak sesuai. Silakan periksa kembali kredensial Anda.');
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var userVal = usernameInput.value.trim();
+          var passVal = passwordInput.value.trim();
+          if (!userVal || !passVal) {
+            showError('Nama pengguna dan kata sandi wajib diisi sebelum masuk.');
+            return;
+          }
+          if (userVal === 'pengurus' && passVal === 'wonorejo123') {
+            errorAlert.className = 'flex items-start gap-gutter-md p-gutter-md rounded bg-light-primary-container border border-light-primary text-light-on-primary-container';
+            errorText.innerHTML = 'Otentikasi berhasil. <a href="../kelola-desktop/KelolaDesktop.html" class="underline font-label text-label-lg text-light-primary">Buka Dasbor Pengurus</a>.';
+            errorAlert.hidden = false;
+            usernameInput.classList.remove('border-light-error');
+            usernameInput.classList.add('border-light-outline-variant');
+            passwordInput.classList.remove('border-light-error');
+            passwordInput.classList.add('border-light-outline-variant');
+          } else {
+            errorAlert.className = 'flex items-start gap-gutter-md p-gutter-md rounded bg-light-surface-container border border-light-error text-light-error';
+            showError('Nama pengguna atau kata sandi tidak sesuai. Silakan periksa kembali kredensial Anda.');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- Masuk Pengurus — Mobile -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Pengurus — PRM Wonorejo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#065F46',
+        'warm-white': '#F8FAF9',
+        'muted-gold': '#C9A86A',
+        'light-primary': '#065F46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-dark': '#003828',
+        'light-on-primary-dark': '#F8FAF9',
+        'light-primary-container': '#E9F3EC',
+        'light-on-primary-container': '#003828',
+        'light-secondary': '#C9A86A',
+        'light-on-secondary': '#261900',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-surface': '#F8FAF9',
+        'light-surface-container-low': '#EFF1F0',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E9F3EC',
+        'light-on-surface': '#141E19',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7973',
+        'light-outline-variant': '#DAE5DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'stat-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'stat-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col justify-between px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Back Link -->
+    <div class="w-full flex items-center justify-between">
+      <a href="../beranda-mobile/BerandaMobile.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+      </a>
+    </div>
+
+    <!-- Centered Auth Card -->
+    <main class="w-full my-gutter-lg">
+      <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- Brand & Heading -->
+        <div class="flex flex-col gap-gutter-md pb-gutter-md border-b border-light-outline-variant">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-5 h-5 text-light-secondary" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+                <polygon points="16,2 20,12 30,16 20,20 16,30 12,20 2,16 12,12"></polygon>
+                <circle cx="16" cy="16" r="3.5"></circle>
+              </svg>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">PRM Wonorejo</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Pimpinan Ranting Muhammadiyah</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Masuk Pengurus</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+              Masuk dengan akun pengurus untuk mengelola berita dan pesan masuk PRM Wonorejo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Invalid Credentials Error Alert -->
+        <div id="login-error-alert" role="alert" hidden data-component-id="alert-error" data-component-type="alert" data-component-variant="error" class="flex items-start gap-gutter-sm p-gutter-md rounded bg-light-surface-container border border-light-error text-light-error">
+          <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="login-error-text" class="font-body text-body-sm flex-1" data-design-text-token="body-sm">
+            Nama pengguna atau kata sandi tidak sesuai. Silakan periksa kembali kredensial Anda.
+          </span>
+        </div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="flex flex-col gap-gutter-md" novalidate>
+          <!-- Username -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Nama Pengguna</span>
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-light-on-surface-variant absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <input id="username-input" type="text" name="username" autocomplete="username" placeholder="Contoh: sekretariat.wonorejo" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </label>
+
+          <!-- Password with Show/Hide Toggle -->
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="password-input" class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Kata Sandi</label>
+            <div class="relative flex items-center">
+              <svg class="w-4 h-4 text-light-on-surface-variant absolute left-3 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              <input id="password-input" type="password" name="password" autocomplete="current-password" placeholder="Masukkan kata sandi" class="w-full pl-10 pr-11 py-gutter-sm rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <button id="toggle-password-btn" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false" class="absolute right-2 p-1.5 rounded text-light-on-surface-variant hover:text-light-primary focus:outline-none focus:ring-1 focus:ring-light-primary">
+                <svg id="eye-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg id="eye-off-icon" hidden class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-gutter-sm flex flex-col gap-gutter-sm">
+            <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-dark transition-colors duration-state-change">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                <polyline points="10 17 15 12 10 7"></polyline>
+                <line x1="15" x2="3" y1="12" y2="12"></line>
+              </svg>
+              <span data-design-text-token="label-lg">Masuk ke Dasbor</span>
+            </button>
+
+            <button id="demo-error-btn" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Pratinjau Status Kredensial Salah</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="w-full text-center">
+      <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+        Portal Pengurus PRM Wonorejo — Simulasi proyek akademik.
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var passwordInput = document.getElementById('password-input');
+      var toggleBtn = document.getElementById('toggle-password-btn');
+      var eyeIcon = document.getElementById('eye-icon');
+      var eyeOffIcon = document.getElementById('eye-off-icon');
+      var form = document.getElementById('login-form');
+      var usernameInput = document.getElementById('username-input');
+      var errorAlert = document.getElementById('login-error-alert');
+      var errorText = document.getElementById('login-error-text');
+      var demoErrorBtn = document.getElementById('demo-error-btn');
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', function () {
+          var isPassword = passwordInput.type === 'password';
+          passwordInput.type = isPassword ? 'text' : 'password';
+          toggleBtn.setAttribute('aria-pressed', String(isPassword));
+          toggleBtn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+          eyeIcon.hidden = isPassword;
+          eyeOffIcon.hidden = !isPassword;
+        });
+      }
+
+      function showError(msg) {
+        errorText.textContent = msg;
+        errorAlert.hidden = false;
+        usernameInput.classList.remove('border-light-outline-variant');
+        usernameInput.classList.add('border-light-error');
+        passwordInput.classList.remove('border-light-outline-variant');
+        passwordInput.classList.add('border-light-error');
+      }
+
+      if (demoErrorBtn) {
+        demoErrorBtn.addEventListener('click', function () {
+          showError('Nama pengguna atau kata sandi tidak sesuai. Silakan periksa kembali kredensial Anda.');
+        });
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var userVal = usernameInput.value.trim();
+          var passVal = passwordInput.value.trim();
+          if (!userVal || !passVal) {
+            showError('Nama pengguna dan kata sandi wajib diisi sebelum masuk.');
+            return;
+          }
+          if (userVal === 'pengurus' && passVal === 'wonorejo123') {
+            errorAlert.className = 'flex items-start gap-gutter-sm p-gutter-md rounded bg-light-primary-container border border-light-primary text-light-on-primary-container';
+            errorText.innerHTML = 'Otentikasi berhasil. <a href="../kelola-mobile/KelolaMobile.html" class="underline font-label text-label-lg text-light-primary">Buka Dasbor Pengurus</a>.';
+            errorAlert.hidden = false;
+            usernameInput.classList.remove('border-light-error');
+            usernameInput.classList.add('border-light-outline-variant');
+            passwordInput.classList.remove('border-light-error');
+            passwordInput.classList.add('border-light-outline-variant');
+          } else {
+            errorAlert.className = 'flex items-start gap-gutter-sm p-gutter-md rounded bg-light-surface-container border border-light-error text-light-error';
+            showError('Nama pengguna atau kata sandi tidak sesuai. Silakan periksa kembali kredensial Anda.');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

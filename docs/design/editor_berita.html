@@ -1,0 +1,658 @@
+<!-- Editor Berita — Desktop -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Berita — PRM Wonorejo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#065F46',
+        'warm-white': '#F8FAF9',
+        'muted-gold': '#C9A86A',
+        'light-primary': '#065F46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-dark': '#003828',
+        'light-on-primary-dark': '#F8FAF9',
+        'light-primary-container': '#E9F3EC',
+        'light-on-primary-container': '#003828',
+        'light-secondary': '#C9A86A',
+        'light-on-secondary': '#261900',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-surface': '#F8FAF9',
+        'light-surface-container-low': '#EFF1F0',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E9F3EC',
+        'light-on-surface': '#141E19',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7973',
+        'light-outline-variant': '#DAE5DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'stat-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'stat-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sidebar Navigation -->
+    <aside class="hidden lg:flex w-64 shrink-0 bg-light-surface-container border-r border-light-outline-variant flex-col justify-between min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <!-- Brand -->
+        <div class="h-16 px-gutter-lg border-b border-light-outline-variant flex items-center gap-gutter-md">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-light-secondary" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polygon points="16,2 20,12 30,16 20,20 16,30 12,20 2,16 12,12"></polygon>
+              <circle cx="16" cy="16" r="3.5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">PRM Wonorejo</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Panel Pengurus</span>
+          </div>
+        </div>
+
+        <!-- Nav Links -->
+        <nav aria-label="Navigasi Pengurus" class="p-gutter-md flex flex-col gap-gutter-xs">
+          <a href="../kelola-desktop/KelolaDesktop.html#ringkasan" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="9"></rect>
+              <rect x="14" y="3" width="7" height="5"></rect>
+              <rect x="14" y="12" width="7" height="9"></rect>
+              <rect x="3" y="16" width="7" height="5"></rect>
+            </svg>
+            <span data-design-text-token="label-lg">Ringkasan</span>
+          </a>
+
+          <a href="../kelola-desktop/KelolaDesktop.html#kelola-berita" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg border-l-2 border-light-secondary">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+            <span data-design-text-token="label-lg">Kelola Berita</span>
+          </a>
+
+          <a href="../pesan-masuk-desktop/PesanMasukDesktop.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span data-design-text-token="label-lg">Pesan Masuk</span>
+            </span>
+            <span class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Staff Profile & Logout -->
+      <div class="p-gutter-md border-t border-light-outline-variant flex flex-col gap-gutter-md">
+        <div class="px-gutter-sm flex flex-col">
+          <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ahmad Fauzi</span>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sekretaris Ranting</span>
+        </div>
+        <a href="../masuk-desktop/MasukDesktop.html" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded border border-light-outline-variant text-light-on-surface-variant hover:border-light-error hover:text-light-error font-label text-label-lg transition-colors duration-state-change">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span data-design-text-token="label-lg">Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="h-16 bg-light-surface-container border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <a href="../kelola-desktop/KelolaDesktop.html#kelola-berita" class="font-label text-label-sm uppercase text-light-primary hover:underline" data-design-text-token="label-sm">Kelola Berita</a>
+          <span class="text-light-on-surface-variant hidden sm:inline" aria-hidden="true">/</span>
+          <span class="font-label text-label-lg text-light-on-surface hidden sm:inline" data-design-text-token="label-lg">Editor Berita</span>
+        </div>
+        <a href="../kelola-desktop/KelolaDesktop.html#kelola-berita" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant hover:text-light-primary shrink-0">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-design-text-token="label-sm">Kembali ke Daftar Berita</span>
+        </a>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full">
+
+        <!-- Title & Action Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md lg:gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Editor Berita</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Tulis atau perbarui artikel berita ranting PRM Wonorejo sebelum diterbitkan ke portal publik.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md shrink-0">
+            <button id="save-draft-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:border-light-primary hover:text-light-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Simpan Draf</span>
+            </button>
+            <button id="publish-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-dark transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Terbitkan Berita</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Feedback Alert -->
+        <div id="editor-status-alert" role="status" hidden data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="flex items-start gap-gutter-md p-gutter-md rounded bg-light-primary-container border border-light-primary text-light-on-primary-container">
+          <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span id="editor-status-text" class="font-body text-body-md flex-1" data-design-text-token="body-md">
+            Artikel berhasil disimpan.
+          </span>
+        </div>
+
+        <!-- Editor Form Grid -->
+        <form id="editor-form" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left 8 Cols: Title, Summary, Content -->
+          <div class="lg:col-span-8 bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Judul Artikel</span>
+              <input id="article-title" type="text" value="Musyawarah Ranting Tahunan PRM Wonorejo Tetapkan Program Kerja 2026" placeholder="Masukkan judul berita yang jelas dan informatif" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ringkasan Artikel</span>
+              <textarea id="article-summary" rows="3" placeholder="Ringkasan singkat 1–2 kalimat yang tampil pada kartu daftar berita..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">Pengurus dan pimpinan amal usaha PRM Wonorejo menyepakati prioritas penguatan layanan pendidikan dasar, dakwah komunitas, dan santunan sosial tahun 2026.</textarea>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Isi Berita</span>
+              <textarea id="article-content" rows="12" placeholder="Tulis naskah berita lengkap di sini..." class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">Pimpinan Ranting Muhammadiyah (PRM) Wonorejo menyelenggarakan Musyawarah Ranting Tahunan di Aula Kompleks Perguruan Wonorejo pada hari Ahad lalu. Kegiatan ini dihadiri oleh jajaran pengurus harian, pengelola amal usaha pendidikan, serta perwakilan majelis dan lembaga ranting.
+
+Dalam forum tersebut, peserta musyawarah mengevaluasi pelaksanaan program tahun berjalan sekaligus menetapkan tiga fokus utama untuk tahun mendatang: peningkatan mutu pembelajaran di tingkat dasar, perluasan jangkauan layanan kesehatan masyarakat, serta penguatan kajian rutin di masjid dan mushola ranting.
+
+Sekretaris PRM Wonorejo menyampaikan bahwa seluruh hasil keputusan musyawarah akan segera ditindaklanjuti menjadi jadwal kerja triwulanan agar dapat dipantau bersama oleh warga persyarikatan.</textarea>
+            </label>
+          </div>
+
+          <!-- Right 4 Cols: Metadata & Cover Image -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+            <!-- Publication Settings -->
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-light-on-surface pb-gutter-sm border-b border-light-outline-variant" data-design-text-token="headline-sm">Pengaturan Publikasi</h2>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tanggal Publikasi</span>
+                <input id="article-date" type="date" value="2026-12-28" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Status Publikasi</span>
+                <select id="article-status" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="Draf">Draf</option>
+                  <option value="Terbit" selected>Terbit</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Cover Image Upload & Preview -->
+            <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 class="font-headline text-headline-sm text-light-on-surface pb-gutter-sm border-b border-light-outline-variant" data-design-text-token="headline-sm">Gambar Sampul</h2>
+
+              <div class="aspect-[16/10] w-full rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+                <img id="cover-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBljGTiC9JKCs7Jyc5BvE8BqcsirahXtDYCJ7WM39Bbzb_0M2JEMzvzIz17XkYpIcM61dqITb8eQxNzoQAm9ZgMufUVS4BU4xHzXFw5ZNe-JrtAH-0K5PgQs2RRzyf6cd0GtXcXJ1_IVgfuVxl8_TG4O952rFHep-1fLu0qP02bEGrFWwdKWYF6zGQk1mr7Xegng6FQcCsbbX_FH-kP-mu-n4B2Jz6Be3aMYi0DdvQHqpR6mgpq_MnsyA" alt="Pratinjau gambar sampul berita" class="w-full h-full object-cover">
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label class="w-full cursor-pointer inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:border-light-primary hover:text-light-primary font-label text-label-lg transition-colors duration-state-change">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                  </svg>
+                  <span data-design-text-token="label-lg">Unggah Gambar Sampul</span>
+                  <input id="cover-file-input" type="file" accept="image/*" class="sr-only">
+                </label>
+                <span id="cover-file-name" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+                  Berkas aktif: news_musyawarah.jpg (rasio 16:10)
+                </span>
+              </div>
+            </div>
+
+          </div>
+        </form>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var fileInput = document.getElementById('cover-file-input');
+      var previewImg = document.getElementById('cover-preview-img');
+      var fileNameLabel = document.getElementById('cover-file-name');
+      var statusSelect = document.getElementById('article-status');
+      var saveDraftBtn = document.getElementById('save-draft-btn');
+      var publishBtn = document.getElementById('publish-btn');
+      var statusAlert = document.getElementById('editor-status-alert');
+      var statusText = document.getElementById('editor-status-text');
+
+      if (fileInput && previewImg) {
+        fileInput.addEventListener('change', function () {
+          var file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          fileNameLabel.textContent = 'Berkas dipilih: ' + file.name;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            if (e.target && e.target.result) {
+              previewImg.src = e.target.result;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function showStatus(msg) {
+        statusText.textContent = msg;
+        statusAlert.hidden = false;
+      }
+
+      if (saveDraftBtn) {
+        saveDraftBtn.addEventListener('click', function () {
+          statusSelect.value = 'Draf';
+          showStatus('Artikel berhasil disimpan sebagai Draf. Anda dapat melanjutkan penyuntingan kapan saja.');
+        });
+      }
+
+      if (publishBtn) {
+        publishBtn.addEventListener('click', function () {
+          statusSelect.value = 'Terbit';
+          showStatus('Artikel berhasil diterbitkan dan kini tampil pada halaman Berita portal PRM Wonorejo.');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
+
+<!-- Editor Berita — Mobile -->
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor Berita — PRM Wonorejo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-emerald': '#065F46',
+        'warm-white': '#F8FAF9',
+        'muted-gold': '#C9A86A',
+        'light-primary': '#065F46',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-dark': '#003828',
+        'light-on-primary-dark': '#F8FAF9',
+        'light-primary-container': '#E9F3EC',
+        'light-on-primary-container': '#003828',
+        'light-secondary': '#C9A86A',
+        'light-on-secondary': '#261900',
+        'light-secondary-container': '#FFEFD6',
+        'light-on-secondary-container': '#412D00',
+        'light-surface': '#F8FAF9',
+        'light-surface-container-low': '#EFF1F0',
+        'light-surface-container': '#FFFFFF',
+        'light-surface-container-high': '#E9F3EC',
+        'light-on-surface': '#141E19',
+        'light-on-surface-variant': '#3F4944',
+        'light-outline': '#6F7973',
+        'light-outline-variant': '#DAE5DE',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'section-lg': '88px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'stat': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '58px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'stat-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1px', fontWeight: '700' }],
+        'stat-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.6px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Admin Header -->
+    <header class="sticky top-0 z-30 bg-light-surface-container border-b border-light-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5 text-light-secondary" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.75">
+              <polygon points="16,2 20,12 30,16 20,20 16,30 12,20 2,16 12,12"></polygon>
+              <circle cx="16" cy="16" r="3.5"></circle>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface leading-tight" data-design-text-token="title-md">PRM Wonorejo</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Panel Pengurus</span>
+          </div>
+        </div>
+
+        <button id="admin-menu-toggle" type="button" aria-expanded="false" aria-controls="admin-nav-drawer" aria-label="Buka menu pengurus" class="p-gutter-sm rounded border border-light-outline-variant text-light-on-surface hover:border-light-primary">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Collapsible Mobile Drawer -->
+      <nav id="admin-nav-drawer" hidden aria-label="Navigasi Pengurus" class="border-t border-light-outline-variant bg-light-surface-container px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="../kelola-mobile/KelolaMobile.html#ringkasan" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Ringkasan</span>
+        </a>
+        <a href="../kelola-mobile/KelolaMobile.html#kelola-berita" class="flex items-center gap-gutter-md px-gutter-md py-gutter-sm rounded bg-light-primary-container text-light-on-primary-container font-label text-label-lg border-l-2 border-light-secondary">
+          <span data-design-text-token="label-lg">Kelola Berita</span>
+        </a>
+        <a href="../pesan-masuk-mobile/PesanMasukMobile.html" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded text-light-on-surface-variant hover:text-light-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Pesan Masuk</span>
+          <span class="px-gutter-sm py-gutter-xs rounded bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+        </a>
+        <div class="pt-gutter-sm mt-gutter-xs border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+          <a href="../beranda-mobile/BerandaMobile.html" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Lihat Situs Publik</a>
+          <a href="../masuk-mobile/MasukMobile.html" class="font-label text-label-lg text-light-error" data-design-text-token="label-lg">Keluar</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Back & Heading -->
+      <div class="flex flex-col gap-gutter-sm">
+        <a href="../kelola-mobile/KelolaMobile.html#kelola-berita" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span data-design-text-token="label-sm">Kembali ke Daftar Berita</span>
+        </a>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface" data-design-text-token="headline-lg-mobile">Editor Berita</h1>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Tulis atau perbarui artikel berita ranting PRM Wonorejo.
+        </p>
+      </div>
+
+      <!-- Feedback Alert -->
+      <div id="editor-status-alert" role="status" hidden data-component-id="alert-success" data-component-type="alert" data-component-variant="success" class="flex items-start gap-gutter-sm p-gutter-md rounded bg-light-primary-container border border-light-primary text-light-on-primary-container">
+        <svg class="w-5 h-5 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span id="editor-status-text" class="font-body text-body-sm flex-1" data-design-text-token="body-sm">
+          Artikel berhasil disimpan.
+        </span>
+      </div>
+
+      <!-- Editor Form -->
+      <form id="editor-form" class="flex flex-col gap-gutter-lg">
+        <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Judul Artikel</span>
+            <input id="article-title" type="text" value="Musyawarah Ranting Tahunan PRM Wonorejo Tetapkan Program Kerja 2026" placeholder="Masukkan judul berita" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Ringkasan Artikel</span>
+            <textarea id="article-summary" rows="3" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">Pengurus dan pimpinan amal usaha PRM Wonorejo menyepakati prioritas penguatan layanan pendidikan dasar, dakwah komunitas, dan santunan sosial tahun 2026.</textarea>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Isi Berita</span>
+            <textarea id="article-content" rows="8" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">Pimpinan Ranting Muhammadiyah (PRM) Wonorejo menyelenggarakan Musyawarah Ranting Tahunan di Aula Kompleks Perguruan Wonorejo pada hari Ahad lalu.
+
+Peserta musyawarah menyepakati tiga fokus utama: peningkatan mutu pembelajaran dasar, perluasan jangkauan layanan kesehatan masyarakat, serta penguatan kajian rutin di masjid dan mushola ranting.</textarea>
+          </label>
+        </div>
+
+        <!-- Metadata -->
+        <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pengaturan Publikasi</h2>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Tanggal Publikasi</span>
+            <input id="article-date" type="date" value="2026-12-28" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-light-on-surface" data-design-text-token="label-lg">Status Publikasi</span>
+            <select id="article-status" class="w-full px-gutter-md py-gutter-sm rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              <option value="Draf">Draf</option>
+              <option value="Terbit" selected>Terbit</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Cover Image -->
+        <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Gambar Sampul</h2>
+
+          <div class="aspect-[16/10] w-full rounded bg-light-surface-container-low border border-light-outline-variant overflow-hidden">
+            <img id="cover-preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBljGTiC9JKCs7Jyc5BvE8BqcsirahXtDYCJ7WM39Bbzb_0M2JEMzvzIz17XkYpIcM61dqITb8eQxNzoQAm9ZgMufUVS4BU4xHzXFw5ZNe-JrtAH-0K5PgQs2RRzyf6cd0GtXcXJ1_IVgfuVxl8_TG4O952rFHep-1fLu0qP02bEGrFWwdKWYF6zGQk1mr7Xegng6FQcCsbbX_FH-kP-mu-n4B2Jz6Be3aMYi0DdvQHqpR6mgpq_MnsyA" alt="Pratinjau gambar sampul berita" class="w-full h-full object-cover">
+          </div>
+
+          <label class="w-full cursor-pointer inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-lg">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span data-design-text-token="label-lg">Unggah Gambar Sampul</span>
+            <input id="cover-file-input" type="file" accept="image/*" class="sr-only">
+          </label>
+          <span id="cover-file-name" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Berkas aktif: news_musyawarah.jpg
+          </span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="publish-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Terbitkan Berita</span>
+          </button>
+          <button id="save-draft-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-sm rounded bg-light-surface-container border border-light-outline-variant text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Simpan Draf</span>
+          </button>
+        </div>
+      </form>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('admin-menu-toggle');
+      var drawer = document.getElementById('admin-nav-drawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', function () {
+          var isOpen = !drawer.hidden;
+          drawer.hidden = isOpen;
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      }
+
+      var fileInput = document.getElementById('cover-file-input');
+      var previewImg = document.getElementById('cover-preview-img');
+      var fileNameLabel = document.getElementById('cover-file-name');
+      var statusSelect = document.getElementById('article-status');
+      var saveDraftBtn = document.getElementById('save-draft-btn');
+      var publishBtn = document.getElementById('publish-btn');
+      var statusAlert = document.getElementById('editor-status-alert');
+      var statusText = document.getElementById('editor-status-text');
+
+      if (fileInput && previewImg) {
+        fileInput.addEventListener('change', function () {
+          var file = fileInput.files && fileInput.files[0];
+          if (!file) return;
+          fileNameLabel.textContent = 'Berkas dipilih: ' + file.name;
+          var reader = new FileReader();
+          reader.onload = function (e) {
+            if (e.target && e.target.result) {
+              previewImg.src = e.target.result;
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function showStatus(msg) {
+        statusText.textContent = msg;
+        statusAlert.hidden = false;
+      }
+
+      if (saveDraftBtn) {
+        saveDraftBtn.addEventListener('click', function () {
+          statusSelect.value = 'Draf';
+          showStatus('Artikel berhasil disimpan sebagai Draf.');
+        });
+      }
+
+      if (publishBtn) {
+        publishBtn.addEventListener('click', function () {
+          statusSelect.value = 'Terbit';
+          showStatus('Artikel berhasil diterbitkan ke portal PRM Wonorejo.');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
